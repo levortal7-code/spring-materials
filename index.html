@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>האביב שלנו 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink:       #E91E8C;
+    --pink-lite:  #FCE4EC;
+    --pink-mid:   #F48FB1;
+    --green:      #4A7C59;
+    --green-lite: #E8F5E9;
+    --yellow:     #FFF9C4;
+    --yellow-mid: #F7C948;
+    --sky:        #E3F2FD;
+    --sky-mid:    #90C8E0;
+    --lilac:      #EDE7F6;
+    --lilac-mid:  #B39DDB;
+    --bg:         #FFFBFE;
+    --white:      #ffffff;
+    --text:       #2D2D2D;
+    --gray:       #888888;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* floating petals */
+  .petals { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .petal {
+    position: absolute; font-size: 1.4rem; opacity: 0.15;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.15; }
+    90%  { opacity: 0.15; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* hero */
+  .hero {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 56px 24px 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    font-weight: 900;
+    color: var(--pink);
+    margin-bottom: 10px;
+    line-height: 1.1;
+  }
+
+  .hero .sub1 {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: var(--gray);
+    margin-bottom: 6px;
+  }
+
+  .hero .sub2 {
+    font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+    color: var(--gray);
+    margin-bottom: 32px;
+  }
+
+  /* flower divider */
+  .flower-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 40px;
+    max-width: 500px;
+  }
+  .flower-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to left, transparent, var(--pink-mid), transparent);
+    border-radius: 2px;
+  }
+  .flower-center { font-size: 2.2rem; animation: spin 8s linear infinite; }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* cards grid */
+  .grid {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* card */
+  .card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 30px 26px 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 5px solid transparent;
+  }
+  .card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.13);
+  }
+
+  .card.pink   { border-bottom-color: var(--pink);      background: var(--pink-lite); }
+  .card.yellow { border-bottom-color: var(--yellow-mid); background: var(--yellow); }
+  .card.green  { border-bottom-color: var(--green);      background: var(--green-lite); }
+  .card.sky    { border-bottom-color: var(--sky-mid);    background: var(--sky); }
+
+  .card-icon { font-size: 3rem; line-height: 1; }
+
+  .card h2 {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .card-arrow {
+    margin-top: auto;
+    font-size: 1.5rem;
+    font-weight: 900;
+    opacity: 0.5;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .card:hover .card-arrow {
+    opacity: 1;
+    transform: translateX(-4px);
+  }
+
+  .card.pink   .card-arrow { color: var(--pink); }
+  .card.yellow .card-arrow { color: #B8860B; }
+  .card.green  .card-arrow { color: var(--green); }
+  .card.sky    .card-arrow { color: #1976D2; }
+
+  /* footer */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    color: #ccc;
+  }
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<header class="hero">
+  <h1>האביב 🌸</h1>
+  <p class="sub1">כל מה שאוהבים באביב – במקום אחד</p>
+  <p class="sub2">שירים, סרטונים, משחקים ופעילויות לעונת האביב</p>
+</header>
+
+<div class="flower-divider">
+  <div class="flower-line"></div>
+  <div class="flower-center">🌸</div>
+  <div class="flower-line"></div>
+</div>
+
+<main class="grid">
+
+  <a class="card pink" href="https://drive.google.com/file/d/16EKni-awo1-WDgKwHsJGctuoYFO9mPRY/view?usp=sharing" target="_blank">
+    <div class="card-icon">🎵</div>
+    <h2>שיר אביב</h2>
+    <div class="card-arrow">←</div>
+  </a>
+
+  <a class="card yellow" href="https://drive.google.com/file/d/1qnQVTfJDLVvPRtrXD0OkrKoUv87-eqFv/view?usp=sharing" target="_blank">
+    <div class="card-icon">🎵</div>
+    <h2>שיר איך יודעים שבא אביב?</h2>
+    <div class="card-arrow">←</div>
+  </a>
+
+  <a class="card green" href="https://levortal7-code.github.io/spring-game/" target="_blank">
+    <div class="card-icon">🏆</div>
+    <h2>משחק האביב</h2>
+    <div class="card-arrow">←</div>
+  </a>
+
+  <a class="card sky" href="https://www.canva.com/design/DAHErAW2NOY/wXuBOaPbUvCFheUKgBgmPQ/view?utm_content=DAHErAW2NOY&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hd27c768887" target="_blank">
+    <div class="card-icon">📋</div>
+    <h2>לוח יומי</h2>
+    <div class="card-arrow">←</div>
+  </a>
+
+</main>
+
+<footer>🌸 הוכן באהבה 🌸</footer>
+
+<script>
+const emojis = ['🌸','🌼','🌷','🍀','🦋','🌱','🌻','🐝'];
+const container = document.getElementById('petals');
+for (let i = 0; i < 20; i++) {
+  const p = document.createElement('span');
+  p.className = 'petal';
+  p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (9 + Math.random() * 14) + 's';
+  p.style.animationDelay = (Math.random() * 14) + 's';
+  p.style.fontSize = (1.1 + Math.random() * 1.1) + 'rem';
+  container.appendChild(p);
+}
+</script>
+</body>
+</html>
